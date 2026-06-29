@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/hero.svg" alt="session" width="880"></p>
+
 # SessionVM
 
 Post-quantum secure messaging VM for the Lux blockchain ecosystem.
