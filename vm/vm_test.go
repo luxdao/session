@@ -192,7 +192,7 @@ func TestHealthCheck(t *testing.T) {
 		t.Fatalf("HealthCheck failed: %v", err)
 	}
 
-	health, ok := result.(map[string]interface{})
+	health, ok := result.(map[string]any)
 	if !ok {
 		t.Fatal("HealthCheck should return map")
 	}
@@ -226,7 +226,7 @@ func TestMultipleSessions(t *testing.T) {
 	vm := newTestVM(t)
 
 	sessions := make([]*Session, 10)
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		session, err := vm.CreateSession([]ids.ID{ids.GenerateTestID()}, nil)
 		if err != nil {
 			t.Fatalf("CreateSession %d failed: %v", i, err)
@@ -253,7 +253,7 @@ func TestMessageSequencing(t *testing.T) {
 	session, _ := vm.CreateSession([]ids.ID{participant}, nil)
 
 	// Send multiple messages
-	for i := 0; i < 5; i++ {
+	for i := range 5 {
 		msg, err := vm.SendMessage(session.ID, participant, []byte("msg"), []byte("sig"))
 		if err != nil {
 			t.Fatalf("SendMessage %d failed: %v", i, err)
@@ -269,7 +269,7 @@ func TestSessionIDGeneration(t *testing.T) {
 
 	// Create sessions and verify IDs are unique
 	seenIDs := make(map[ids.ID]bool)
-	for i := 0; i < 100; i++ {
+	for range 100 {
 		session, err := vm.CreateSession([]ids.ID{ids.GenerateTestID()}, nil)
 		if err != nil {
 			t.Fatalf("CreateSession failed: %v", err)

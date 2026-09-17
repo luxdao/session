@@ -82,7 +82,7 @@ func (a *Assigner) AssignCommittee(
 
 	// Sort by score (lexicographic comparison of 32-byte hashes)
 	sort.Slice(scored, func(i, j int) bool {
-		for k := 0; k < 32; k++ {
+		for k := range 32 {
 			if scored[i].score[k] < scored[j].score[k] {
 				return true
 			}
@@ -94,13 +94,10 @@ func (a *Assigner) AssignCommittee(
 	})
 
 	// Select top N nodes
-	committeeSize := a.config.MaxCommitteeSize
-	if committeeSize > len(scored) {
-		committeeSize = len(scored)
-	}
+	committeeSize := min(a.config.MaxCommitteeSize, len(scored))
 
 	committee := make([]core.ID, committeeSize)
-	for i := 0; i < committeeSize; i++ {
+	for i := range committeeSize {
 		committee[i] = scored[i].id
 	}
 

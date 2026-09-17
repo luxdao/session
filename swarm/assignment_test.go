@@ -18,7 +18,7 @@ func TestAssignCommittee(t *testing.T) {
 
 	// Create eligible nodes
 	eligibleNodes := make([]core.ID, 10)
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		eligibleNodes[i] = core.Hash([]byte{byte(i)})
 	}
 
@@ -72,7 +72,7 @@ func TestAssignCommittee_NotEnoughNodes(t *testing.T) {
 
 	// Only 3 nodes, but min is 5
 	eligibleNodes := make([]core.ID, 3)
-	for i := 0; i < 3; i++ {
+	for i := range 3 {
 		eligibleNodes[i] = core.Hash([]byte{byte(i)})
 	}
 

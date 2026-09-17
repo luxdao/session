@@ -127,7 +127,7 @@ func (c *BinaryCodec) DecodeSession(data []byte) (*core.Session, error) {
 	committeeLen := binary.BigEndian.Uint32(data[offset:])
 	offset += 4
 	s.Committee = make([]core.ID, committeeLen)
-	for i := uint32(0); i < committeeLen; i++ {
+	for i := range committeeLen {
 		copy(s.Committee[i][:], data[offset:])
 		offset += 32
 	}

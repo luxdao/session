@@ -369,7 +369,7 @@ func TestPublicIdentity(t *testing.T) {
 func TestUniqueIdentities(t *testing.T) {
 	// Generate multiple identities and ensure they're unique
 	ids := make(map[string]bool)
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		identity, err := GenerateIdentity()
 		if err != nil {
 			t.Fatalf("GenerateIdentity failed: %v", err)

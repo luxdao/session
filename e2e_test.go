@@ -186,7 +186,7 @@ func TestE2E_SwarmAssignment(t *testing.T) {
 
 	// Create eligible nodes
 	eligibleNodes := make([]core.ID, 20)
-	for i := 0; i < 20; i++ {
+	for i := range 20 {
 		eligibleNodes[i] = core.Hash([]byte{byte(i)})
 	}
 
@@ -503,7 +503,7 @@ func TestE2E_DeterministicIDs(t *testing.T) {
 	epoch := uint64(12345)
 
 	// Run multiple times to verify determinism
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		// Session ID
 		sid1 := core.ComputeSessionID(serviceID, epoch, txID)
 		sid2 := core.ComputeSessionID(serviceID, epoch, txID)

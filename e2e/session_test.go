@@ -23,12 +23,12 @@ const (
 var sessionVMProcess *exec.Cmd
 
 // rpcRequest makes a JSON-RPC request
-func rpcRequest(t *testing.T, method string, params interface{}) map[string]interface{} {
-	reqBody := map[string]interface{}{
+func rpcRequest(t *testing.T, method string, params any) map[string]any {
+	reqBody := map[string]any{
 		"jsonrpc": "2.0",
 		"id":      1,
 		"method":  method,
-		"params":  []interface{}{params},
+		"params":  []any{params},
 	}
 
 	body, err := json.Marshal(reqBody)
@@ -42,7 +42,7 @@ func rpcRequest(t *testing.T, method string, params interface{}) map[string]inte
 	}
 	defer resp.Body.Close()
 
-	var result map[string]interface{}
+	var result map[string]any
 	if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
 		t.Fatalf("failed to decode response: %v", err)
 	}
@@ -73,7 +73,7 @@ func TestMain(m *testing.M) {
 		}
 
 		// Wait for startup
-		for i := 0; i < 10; i++ {
+		for range 10 {
 			time.Sleep(500 * time.Millisecond)
 			resp, err = http.Get(sessionVMURL + "/health")
 			if err == nil {
@@ -103,7 +103,7 @@ func TestHealthCheck(t *testing.T) {
 }
 
 func TestCreateSession(t *testing.T) {
-	result := rpcRequest(t, "sessionvm.CreateSession", map[string]interface{}{
+	result := rpcRequest(t, "sessionvm.CreateSession", map[string]any{
 		"participants": []string{alice, bob},
 		"publicKeys":   []string{"1234567890abcdef1234567890abcdef", "fedcba0987654321fedcba0987654321"},
 	})
@@ -112,7 +112,7 @@ func TestCreateSession(t *testing.T) {
 		t.Fatalf("CreateSession failed: %v", result["error"])
 	}
 
-	res := result["result"].(map[string]interface{})
+	res := result["result"].(map[string]any)
 	sessionID := res["sessionId"].(string)
 	if sessionID == "" {
 		t.Fatal("sessionId is empty")
@@ -127,7 +127,7 @@ func TestCreateSession(t *testing.T) {
 
 func TestSendMessage(t *testing.T) {
 	// Create session first
-	createResult := rpcRequest(t, "sessionvm.CreateSession", map[string]interface{}{
+	createResult := rpcRequest(t, "sessionvm.CreateSession", map[string]any{
 		"participants": []string{alice, bob},
 		"publicKeys":   []string{"aabbccdd11223344aabbccdd11223344", "11223344aabbccdd11223344aabbccdd"},
 	})
@@ -136,10 +136,10 @@ func TestSendMessage(t *testing.T) {
 		t.Fatalf("CreateSession failed: %v", createResult["error"])
 	}
 
-	sessionID := createResult["result"].(map[string]interface{})["sessionId"].(string)
+	sessionID := createResult["result"].(map[string]any)["sessionId"].(string)
 
 	// Send message from Alice
-	msgResult := rpcRequest(t, "sessionvm.SendMessage", map[string]interface{}{
+	msgResult := rpcRequest(t, "sessionvm.SendMessage", map[string]any{
 		"sessionId":  sessionID,
 		"sender":     alice,
 		"ciphertext": "48656c6c6f20426f6221", // "Hello Bob!" in hex
@@ -150,7 +150,7 @@ func TestSendMessage(t *testing.T) {
 		t.Fatalf("SendMessage failed: %v", msgResult["error"])
 	}
 
-	res := msgResult["result"].(map[string]interface{})
+	res := msgResult["result"].(map[string]any)
 	messageID := res["messageId"].(string)
 	sequence := res["sequence"].(float64)
 
@@ -163,7 +163,7 @@ func TestSendMessage(t *testing.T) {
 
 func TestConversation(t *testing.T) {
 	// Create session
-	createResult := rpcRequest(t, "sessionvm.CreateSession", map[string]interface{}{
+	createResult := rpcRequest(t, "sessionvm.CreateSession", map[string]any{
 		"participants": []string{alice, bob},
 		"publicKeys":   []string{"abcd1234abcd1234abcd1234abcd1234", "1234abcd1234abcd1234abcd1234abcd"},
 	})
@@ -172,11 +172,11 @@ func TestConversation(t *testing.T) {
 		t.Fatalf("CreateSession failed: %v", createResult["error"])
 	}
 
-	sessionID := createResult["result"].(map[string]interface{})["sessionId"].(string)
+	sessionID := createResult["result"].(map[string]any)["sessionId"].(string)
 	t.Logf("Session created: %s", sessionID)
 
 	// Alice sends message
-	msg1Result := rpcRequest(t, "sessionvm.SendMessage", map[string]interface{}{
+	msg1Result := rpcRequest(t, "sessionvm.SendMessage", map[string]any{
 		"sessionId":  sessionID,
 		"sender":     alice,
 		"ciphertext": "48656c6c6f21",         // "Hello!" in hex
@@ -186,11 +186,11 @@ func TestConversation(t *testing.T) {
 	if msg1Result["error"] != nil {
 		t.Fatalf("Alice's message failed: %v", msg1Result["error"])
 	}
-	seq1 := msg1Result["result"].(map[string]interface{})["sequence"].(float64)
+	seq1 := msg1Result["result"].(map[string]any)["sequence"].(float64)
 	t.Logf("Alice sent message (seq: %v)", seq1)
 
 	// Bob replies
-	msg2Result := rpcRequest(t, "sessionvm.SendMessage", map[string]interface{}{
+	msg2Result := rpcRequest(t, "sessionvm.SendMessage", map[string]any{
 		"sessionId":  sessionID,
 		"sender":     bob,
 		"ciphertext": "486921",               // "Hi!" in hex
@@ -200,7 +200,7 @@ func TestConversation(t *testing.T) {
 	if msg2Result["error"] != nil {
 		t.Fatalf("Bob's message failed: %v", msg2Result["error"])
 	}
-	seq2 := msg2Result["result"].(map[string]interface{})["sequence"].(float64)
+	seq2 := msg2Result["result"].(map[string]any)["sequence"].(float64)
 	t.Logf("Bob sent message (seq: %v)", seq2)
 
 	if seq2 != seq1+1 {
@@ -208,7 +208,7 @@ func TestConversation(t *testing.T) {
 	}
 
 	// Get session to verify
-	getResult := rpcRequest(t, "sessionvm.GetSession", map[string]interface{}{
+	getResult := rpcRequest(t, "sessionvm.GetSession", map[string]any{
 		"sessionId": sessionID,
 	})
 
@@ -216,7 +216,7 @@ func TestConversation(t *testing.T) {
 		t.Fatalf("GetSession failed: %v", getResult["error"])
 	}
 
-	session := getResult["result"].(map[string]interface{})["session"].(map[string]interface{})
+	session := getResult["result"].(map[string]any)["session"].(map[string]any)
 	status := session["status"].(string)
 	if status != "active" {
 		t.Fatalf("expected status 'active', got '%s'", status)
@@ -224,7 +224,7 @@ func TestConversation(t *testing.T) {
 	t.Logf("Session status: %s", status)
 
 	// Close session
-	closeResult := rpcRequest(t, "sessionvm.CloseSession", map[string]interface{}{
+	closeResult := rpcRequest(t, "sessionvm.CloseSession", map[string]any{
 		"sessionId": sessionID,
 	})
 
@@ -232,7 +232,7 @@ func TestConversation(t *testing.T) {
 		t.Fatalf("CloseSession failed: %v", closeResult["error"])
 	}
 
-	success := closeResult["result"].(map[string]interface{})["success"].(bool)
+	success := closeResult["result"].(map[string]any)["success"].(bool)
 	if !success {
 		t.Fatal("CloseSession returned false")
 	}
@@ -241,7 +241,7 @@ func TestConversation(t *testing.T) {
 
 func TestInvalidSession(t *testing.T) {
 	// Try to send message to non-existent session (valid base58 format)
-	result := rpcRequest(t, "sessionvm.SendMessage", map[string]interface{}{
+	result := rpcRequest(t, "sessionvm.SendMessage", map[string]any{
 		"sessionId":  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", // Valid base58 but non-existent
 		"sender":     alice,
 		"ciphertext": "aabb",
@@ -258,8 +258,8 @@ func TestMultipleSessions(t *testing.T) {
 	var sessionIDs []string
 
 	// Create multiple sessions
-	for i := 0; i < 3; i++ {
-		result := rpcRequest(t, "sessionvm.CreateSession", map[string]interface{}{
+	for i := range 3 {
+		result := rpcRequest(t, "sessionvm.CreateSession", map[string]any{
 			"participants": []string{alice, bob},
 			"publicKeys":   []string{fmt.Sprintf("%032x", i), fmt.Sprintf("%032x", i+100)},
 		})
@@ -268,7 +268,7 @@ func TestMultipleSessions(t *testing.T) {
 			t.Fatalf("CreateSession %d failed: %v", i, result["error"])
 		}
 
-		sessionID := result["result"].(map[string]interface{})["sessionId"].(string)
+		sessionID := result["result"].(map[string]any)["sessionId"].(string)
 		sessionIDs = append(sessionIDs, sessionID)
 		t.Logf("Created session %d: %s", i, sessionID)
 	}

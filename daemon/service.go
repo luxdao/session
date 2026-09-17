@@ -181,7 +181,7 @@ func DecodeSessionCreateRequest(data []byte) (*SessionCreateRequest, error) {
 	offset += 4
 
 	req.Committee = make([]core.ID, committeeLen)
-	for i := uint32(0); i < committeeLen; i++ {
+	for i := range committeeLen {
 		if offset+32 > len(data) {
 			return nil, errors.New("data too short for committee")
 		}

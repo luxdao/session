@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"slices"
 	"sync"
 	"time"
 
@@ -149,8 +150,8 @@ func (vm *VM) CreateHandlers(ctx context.Context) (map[string]http.Handler, erro
 }
 
 // HealthCheck returns the health status of the VM
-func (vm *VM) HealthCheck(ctx context.Context) (interface{}, error) {
-	return map[string]interface{}{
+func (vm *VM) HealthCheck(ctx context.Context) (any, error) {
+	return map[string]any{
 		"healthy":  true,
 		"sessions": len(vm.sessions),
 		"channels": len(vm.channels),
@@ -201,13 +202,7 @@ func (vm *VM) SendMessage(sessionID ids.ID, sender ids.ID, ciphertext, signature
 	}
 
 	// Verify sender is participant
-	authorized := false
-	for _, p := range session.Participants {
-		if p == sender {
-			authorized = true
-			break
-		}
-	}
+	authorized := slices.Contains(session.Participants, sender)
 	if !authorized {
 		return nil, errUnauthorized
 	}
