@@ -2,6 +2,8 @@
 
 # SessionVM
 
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/session&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/session&ref=main&action=edit)
+
 Post-quantum secure messaging VM for the Lux blockchain ecosystem.
 
 [![CI](https://github.com/luxfi/session/actions/workflows/ci.yml/badge.svg)](https://github.com/luxfi/session/actions/workflows/ci.yml)
