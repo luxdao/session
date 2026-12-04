@@ -7,7 +7,7 @@ import (
 	"encoding/binary"
 	"errors"
 
-	"github.com/luxfi/session/core"
+	"lux.network/session/core"
 )
 
 // Codec handles serialization and deserialization.

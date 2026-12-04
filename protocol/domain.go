@@ -5,7 +5,7 @@
 // This includes attestation domains, oracle operations, and receipt handling.
 package protocol
 
-import "github.com/luxfi/session/core"
+import "lux.network/session/core"
 
 // Domain represents an attestation domain.
 // Domains provide cryptographic separation between different attestation types.

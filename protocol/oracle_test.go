@@ -6,7 +6,7 @@ package protocol
 import (
 	"testing"
 
-	"github.com/luxfi/session/core"
+	"lux.network/session/core"
 )
 
 func TestNewOracleRequest(t *testing.T) {

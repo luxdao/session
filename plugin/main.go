@@ -19,8 +19,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/luxfi/log"
-	"github.com/luxfi/session/vm"
+	"lux.network/log"
+	"lux.network/session/vm"
 )
 
 func main() {

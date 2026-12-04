@@ -3,16 +3,16 @@
 ## Installing SessionVM
 
 ```bash
-go get github.com/luxfi/session
+go get lux.network/session
 ```
 
 ## Basic Integration
 
 ```go
 import (
-    "github.com/luxfi/session/crypto"
-    sessionvm "github.com/luxfi/session/vm"
-    "github.com/luxfi/log"
+    "lux.network/session/crypto"
+    sessionvm "lux.network/session/vm"
+    "lux.network/log"
 )
 
 // Create VM
@@ -39,8 +39,8 @@ err = vm.CloseSession(session.ID)
 
 ```go
 import (
-    "github.com/luxfi/session/crypto"
-    sessionvm "github.com/luxfi/session/vm"
+    "lux.network/session/crypto"
+    sessionvm "lux.network/session/vm"
 )
 
 type SessionProvider struct {

@@ -8,7 +8,7 @@ package storage
 import (
 	"errors"
 
-	"github.com/luxfi/session/core"
+	"lux.network/session/core"
 )
 
 var (

@@ -7,7 +7,7 @@ import (
 	"encoding/hex"
 	"net/http"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 // Service provides RPC methods for the SessionVM

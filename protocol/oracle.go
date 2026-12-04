@@ -6,7 +6,7 @@ package protocol
 import (
 	"time"
 
-	"github.com/luxfi/session/core"
+	"lux.network/session/core"
 )
 
 // RequestKind indicates the type of oracle request.

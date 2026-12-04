@@ -2,12 +2,12 @@
 
 # SessionVM
 
-[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/session&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/session&ref=main&action=edit)
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/session&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/session&ref=main&action=edit)
 
 Post-quantum secure messaging VM for the Lux blockchain ecosystem.
 
-[![CI](https://github.com/luxfi/session/actions/workflows/ci.yml/badge.svg)](https://github.com/luxfi/session/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/luxfi/session.svg)](https://pkg.go.dev/github.com/luxfi/session)
+[![CI](https://github.com/luxdao/session/actions/workflows/ci.yml/badge.svg)](https://github.com/luxdao/session/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/lux.network/session.svg)](https://pkg.go.dev/lux.network/session)
 
 ## Overview
 
@@ -24,15 +24,15 @@ SessionVM is a pluggable virtual machine that provides end-to-end encrypted, pos
 ## Installation
 
 ```bash
-go get github.com/luxfi/session
+go get lux.network/session
 ```
 
 ## Quick Start
 
 ```go
 import (
-    "github.com/luxfi/session/crypto"
-    "github.com/luxfi/session/vm"
+    "lux.network/session/crypto"
+    "lux.network/session/vm"
 )
 
 // Generate post-quantum identity
@@ -78,7 +78,7 @@ Format: `<prefix>` + hex(Blake2b-256(KEM_pk || DSA_pk)) = 66 characters
 └───────────────────────┬─────────────────────────────────┘
                         │
 ┌───────────────────────▼─────────────────────────────────┐
-│                github.com/luxfi/session                  │
+│                lux.network/session                  │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐  │
 │  │   vm/vm.go  │  │ vm/service  │  │ crypto/identity │  │
 │  │   SessionVM │  │    RPC      │  │  PQ Crypto Ops  │  │
@@ -86,7 +86,7 @@ Format: `<prefix>` + hex(Blake2b-256(KEM_pk || DSA_pk)) = 66 characters
 └─────────────────────────────────────────────┼───────────┘
                                               │
 ┌─────────────────────────────────────────────▼───────────┐
-│                github.com/luxfi/crypto                   │
+│                lux.network/crypto                   │
 │  ┌────────────┐  ┌────────────┐  ┌──────────────────┐   │
 │  │   mlkem/   │  │   mldsa/   │  │   blake2b/       │   │
 │  │ ML-KEM-768 │  │ ML-DSA-65  │  │   XChaCha20      │   │
@@ -98,7 +98,7 @@ Format: `<prefix>` + hex(Blake2b-256(KEM_pk || DSA_pk)) = 66 characters
 ## Related Repositories
 
 - **[luxcpp/session](https://github.com/luxcpp/session)** - C++ storage server with GPU acceleration
-- **[luxfi/crypto](https://github.com/luxfi/crypto)** - Cryptographic primitives (ML-KEM, ML-DSA, Blake2b)
+- **[lux.network/crypto](https://github.com/luxdao/crypto)** - Cryptographic primitives (ML-KEM, ML-DSA, Blake2b)
 - **[parsdao/node](https://github.com/parsdao/node)** - Pars blockchain node with SessionVM integration
 
 ## Benchmarks
@@ -139,7 +139,7 @@ go test -bench=. -benchmem ./...
 ## Documentation
 
 - [LLM.md](./LLM.md) - Detailed architecture documentation
-- [API Reference](https://pkg.go.dev/github.com/luxfi/session)
+- [API Reference](https://pkg.go.dev/lux.network/session)
 
 ## License
 

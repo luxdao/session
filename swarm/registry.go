@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/session/core"
+	"lux.network/session/core"
 )
 
 // NodeStatus represents the status of a service node.

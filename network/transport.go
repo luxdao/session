@@ -11,7 +11,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/luxfi/session/core"
+	"lux.network/session/core"
 )
 
 // MessageType identifies the type of network message.

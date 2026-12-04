@@ -7,7 +7,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/luxfi/session/core"
+	"lux.network/session/core"
 )
 
 // Attestation represents a threshold attestation from the QuantumVM committee.

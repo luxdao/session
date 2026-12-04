@@ -13,7 +13,7 @@ SessionVM is a pluggable virtual machine for the Lux blockchain ecosystem that p
 └───────────────────────┬─────────────────────────────────┘
                         │
 ┌───────────────────────▼─────────────────────────────────┐
-│                github.com/luxfi/session                  │
+│                lux.network/session                  │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐  │
 │  │   vm/vm.go  │  │ vm/service  │  │ crypto/identity │  │
 │  │   SessionVM │  │    RPC      │  │  PQ Crypto Ops  │  │
@@ -21,7 +21,7 @@ SessionVM is a pluggable virtual machine for the Lux blockchain ecosystem that p
 └─────────────────────────────────────────────┼───────────┘
                                               │
 ┌─────────────────────────────────────────────▼───────────┐
-│                github.com/luxfi/crypto                   │
+│                lux.network/crypto                   │
 │  ┌────────────┐  ┌────────────┐  ┌──────────────────┐   │
 │  │   mlkem/   │  │   mldsa/   │  │   blake2b/       │   │
 │  │ ML-KEM-768 │  │ ML-DSA-65  │  │   XChaCha20      │   │
@@ -46,7 +46,7 @@ SessionVM is a pluggable virtual machine for the Lux blockchain ecosystem that p
 - VMID: `sessionvm` (Base58: 2ZbQaVuXHtT7vfJt8FmWEQKAT4NgtPqWEZHg5m3tUvEiSMnQNt)
 
 ### crypto/identity.go - PQ Identity Management
-- Uses `github.com/luxfi/crypto` for all cryptographic operations
+- Uses `lux.network/crypto` for all cryptographic operations
 - ML-KEM-768 for key encapsulation (NIST FIPS 203)
 - ML-DSA-65 for digital signatures (NIST FIPS 204)
 - XChaCha20-Poly1305 for symmetric encryption
@@ -70,8 +70,8 @@ SessionVM is a pluggable virtual machine for the Lux blockchain ecosystem that p
 
 ```go
 import (
-    "github.com/luxfi/session/crypto"
-    "github.com/luxfi/session/vm"
+    "lux.network/session/crypto"
+    "lux.network/session/vm"
 )
 
 // Generate PQ identity
@@ -95,7 +95,7 @@ valid := crypto.Verify(identity.DSAPublicKey, message, signature)
 Pars (github.com/parsdao/node) integrates SessionVM through `vm/session.go`:
 
 ```go
-import "github.com/luxfi/session/vm"
+import "lux.network/session/vm"
 
 provider, _ := vm.NewSessionProvider(logger)
 identity, _ := provider.GenerateIdentity()
@@ -119,11 +119,11 @@ cmake --build build
 
 ## Dependencies
 
-- `github.com/luxfi/crypto` - Cryptographic primitives (required)
-- `github.com/luxfi/ids` - ID types
-- `github.com/luxfi/log` - Logging
+- `lux.network/crypto` - Cryptographic primitives (required)
+- `lux.network/ids` - ID types
+- `lux.network/log` - Logging
 - `github.com/gorilla/rpc` - JSON-RPC server
-- `github.com/cloudflare/circl` - PQ crypto (via luxfi/crypto)
+- `github.com/cloudflare/circl` - PQ crypto (via lux.network/crypto)
 
 ## Configuration
 

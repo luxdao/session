@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/session/core"
-	"github.com/luxfi/session/daemon"
-	"github.com/luxfi/session/protocol"
-	"github.com/luxfi/session/storage"
-	"github.com/luxfi/session/swarm"
+	"lux.network/session/core"
+	"lux.network/session/daemon"
+	"lux.network/session/protocol"
+	"lux.network/session/storage"
+	"lux.network/session/swarm"
 )
 
 // TestE2E_FullSessionLifecycle tests the complete session lifecycle from creation to finalization.

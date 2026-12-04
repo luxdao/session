@@ -2,7 +2,7 @@
 // See the file LICENSE for licensing terms.
 
 // Package crypto provides post-quantum cryptographic operations for SessionVM
-// using github.com/luxfi/crypto for ML-KEM-768 and ML-DSA-65.
+// using lux.network/crypto for ML-KEM-768 and ML-DSA-65.
 package crypto
 
 import (
@@ -11,9 +11,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/crypto/blake2b"
-	"github.com/luxfi/crypto/mldsa"
-	"github.com/luxfi/crypto/mlkem"
+	"lux.network/crypto/blake2b"
+	"lux.network/crypto/mldsa"
+	"lux.network/crypto/mlkem"
 	"golang.org/x/crypto/chacha20poly1305"
 )
 

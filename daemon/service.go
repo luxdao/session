@@ -13,11 +13,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/session/core"
-	"github.com/luxfi/session/network"
-	"github.com/luxfi/session/protocol"
-	"github.com/luxfi/session/storage"
-	"github.com/luxfi/session/swarm"
+	"lux.network/session/core"
+	"lux.network/session/network"
+	"lux.network/session/protocol"
+	"lux.network/session/storage"
+	"lux.network/session/swarm"
 )
 
 // Config holds the daemon configuration.

@@ -6,7 +6,7 @@ package swarm
 import (
 	"testing"
 
-	"github.com/luxfi/session/core"
+	"lux.network/session/core"
 )
 
 func TestAssignCommittee(t *testing.T) {

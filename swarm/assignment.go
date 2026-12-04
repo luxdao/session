@@ -9,7 +9,7 @@ import (
 	"errors"
 	"sort"
 
-	"github.com/luxfi/session/core"
+	"lux.network/session/core"
 )
 
 // Config holds swarm assignment configuration.

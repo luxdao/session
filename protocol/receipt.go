@@ -6,7 +6,7 @@ package protocol
 import (
 	"time"
 
-	"github.com/luxfi/session/core"
+	"lux.network/session/core"
 )
 
 // Receipt represents a relay receipt for message delivery.

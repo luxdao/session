@@ -13,7 +13,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/luxfi/session/daemon"
+	"lux.network/session/daemon"
 )
 
 var (
